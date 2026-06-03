@@ -23,10 +23,10 @@ on:
         default: 'master'
 jobs:
   updateReadmeMd:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.timeoutMinutes }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       # first sed: replace the maven code-snipptes, if present -> <version>0.2.7</version> will e.g. turn into <version>0.2.8</version>
       # second sed: replace the display text of the version badge
@@ -48,10 +48,5 @@ jobs:
           
           git add README.md
           git commit -m "Edit README.md to contain correct version ${{ inputs.releaseVersion }}"
-
-      # push the changes ATTENTION: you MUST exclude the readme.md from the push triggers, or you end up risking an endless loop of builds
-      - name: Push changes
-        uses: ad-m/github-push-action@master
-        with:
-          branch: ${{ inputs.mainBranch }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          
+          git push origin
